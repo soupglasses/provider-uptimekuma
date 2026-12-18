@@ -9,7 +9,7 @@ manifests=examples/httpmonitor.yaml,examples/gamemonitor.yaml
 [[ -s "$package_file" ]] || { echo "Build $package_file first: mise run build" >&2; exit 1; }
 export KIND_CLUSTER_NAME="$provider-e2e-$$"
 registry="$KIND_CLUSTER_NAME-registry"
-registry_image=registry:3.1.2@sha256:82f6ff4a7f982960c8aa51617fea3aabc485df6e55cce80d22deb1de36f1bc3c
+registry_image=registry:3.1.4@sha256:41d26afe8fcc6a4207477775043700b6a3af939268b9d5b44b8af9bd6aeef2c0
 work_dir=$(mktemp -d)
 export KUBECONFIG="$work_dir/kubeconfig"
 KUBECTL=$(command -v kubectl)
@@ -57,7 +57,7 @@ crossplane xpkg push --insecure-skip-tls-verify --package-files "$package_file" 
 kubectl create namespace crossplane-system
 kubectl label namespace crossplane-system pod-security.kubernetes.io/enforce=restricted
 helm upgrade --install crossplane crossplane --repo https://charts.crossplane.io/stable \
-    --version 2.4.3 --namespace crossplane-system \
+    --version 2.5.0 --namespace crossplane-system \
     --set-json 'securityContextCrossplane={"runAsNonRoot":true,"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"seccompProfile":{"type":"RuntimeDefault"}}' \
     --set-json 'securityContextRBACManager={"runAsNonRoot":true,"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"seccompProfile":{"type":"RuntimeDefault"}}' \
     --set 'args[0]=--poll-interval=2s' --wait --timeout 4m
