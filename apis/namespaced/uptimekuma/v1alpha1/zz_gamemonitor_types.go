@@ -42,7 +42,8 @@ type GameMonitorInitParameters struct {
 	// Friendly name
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// List of notification IDs
+	// Set of notification IDs
+	// +listType=set
 	NotificationIds []*float64 `json:"notificationIds,omitempty" tf:"notification_ids,omitempty"`
 
 	// Parent monitor ID for hierarchical organization
@@ -94,7 +95,8 @@ type GameMonitorObservation struct {
 	// Friendly name
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// List of notification IDs
+	// Set of notification IDs
+	// +listType=set
 	NotificationIds []*float64 `json:"notificationIds,omitempty" tf:"notification_ids,omitempty"`
 
 	// Parent monitor ID for hierarchical organization
@@ -153,8 +155,9 @@ type GameMonitorParameters struct {
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// List of notification IDs
+	// Set of notification IDs
 	// +kubebuilder:validation:Optional
+	// +listType=set
 	NotificationIds []*float64 `json:"notificationIds,omitempty" tf:"notification_ids,omitempty"`
 
 	// Parent monitor ID for hierarchical organization

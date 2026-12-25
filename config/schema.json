@@ -88,12 +88,12 @@
               },
               "notification_ids": {
                 "computed": false,
-                "description": "List of notification IDs",
+                "description": "Set of notification IDs",
                 "optional": true,
                 "required": false,
                 "sensitive": false,
                 "type": [
-                  "list",
+                  "set",
                   "number"
                 ]
               },
@@ -369,12 +369,12 @@
               },
               "notification_ids": {
                 "computed": false,
-                "description": "List of notification IDs",
+                "description": "Set of notification IDs",
                 "optional": true,
                 "required": false,
                 "sensitive": false,
                 "type": [
-                  "list",
+                  "set",
                   "number"
                 ]
               },

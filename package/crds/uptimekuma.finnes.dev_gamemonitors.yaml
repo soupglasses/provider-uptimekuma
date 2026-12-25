@@ -87,10 +87,11 @@ spec:
                       description: Friendly name
                       type: string
                     notificationIds:
-                      description: List of notification IDs
+                      description: Set of notification IDs
                       items:
                         type: number
                       type: array
+                      x-kubernetes-list-type: set
                     parent:
                       description: Parent monitor ID for hierarchical organization
                       type: number
@@ -162,10 +163,11 @@ spec:
                       description: Friendly name
                       type: string
                     notificationIds:
-                      description: List of notification IDs
+                      description: Set of notification IDs
                       items:
                         type: number
                       type: array
+                      x-kubernetes-list-type: set
                     parent:
                       description: Parent monitor ID for hierarchical organization
                       type: number
@@ -306,10 +308,11 @@ spec:
                       description: Friendly name
                       type: string
                     notificationIds:
-                      description: List of notification IDs
+                      description: Set of notification IDs
                       items:
                         type: number
                       type: array
+                      x-kubernetes-list-type: set
                     parent:
                       description: Parent monitor ID for hierarchical organization
                       type: number

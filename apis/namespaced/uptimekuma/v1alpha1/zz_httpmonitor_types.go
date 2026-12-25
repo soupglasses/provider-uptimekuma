@@ -84,7 +84,8 @@ type HTTPMonitorInitParameters struct {
 	// Friendly name
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// List of notification IDs
+	// Set of notification IDs
+	// +listType=set
 	NotificationIds []*float64 `json:"notificationIds,omitempty" tf:"notification_ids,omitempty"`
 
 	// OAuth audience
@@ -217,7 +218,8 @@ type HTTPMonitorObservation struct {
 	// Friendly name
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// List of notification IDs
+	// Set of notification IDs
+	// +listType=set
 	NotificationIds []*float64 `json:"notificationIds,omitempty" tf:"notification_ids,omitempty"`
 
 	// OAuth audience
@@ -362,8 +364,9 @@ type HTTPMonitorParameters struct {
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// List of notification IDs
+	// Set of notification IDs
 	// +kubebuilder:validation:Optional
+	// +listType=set
 	NotificationIds []*float64 `json:"notificationIds,omitempty" tf:"notification_ids,omitempty"`
 
 	// OAuth audience

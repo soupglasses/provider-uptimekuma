@@ -157,10 +157,11 @@ spec:
                       description: Friendly name
                       type: string
                     notificationIds:
-                      description: List of notification IDs
+                      description: Set of notification IDs
                       items:
                         type: number
                       type: array
+                      x-kubernetes-list-type: set
                     oauthAudience:
                       description: OAuth audience
                       type: string
@@ -408,10 +409,11 @@ spec:
                       description: Friendly name
                       type: string
                     notificationIds:
-                      description: List of notification IDs
+                      description: Set of notification IDs
                       items:
                         type: number
                       type: array
+                      x-kubernetes-list-type: set
                     oauthAudience:
                       description: OAuth audience
                       type: string
@@ -693,10 +695,11 @@ spec:
                       description: Friendly name
                       type: string
                     notificationIds:
-                      description: List of notification IDs
+                      description: Set of notification IDs
                       items:
                         type: number
                       type: array
+                      x-kubernetes-list-type: set
                     oauthAudience:
                       description: OAuth audience
                       type: string
