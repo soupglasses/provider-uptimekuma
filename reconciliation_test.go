@@ -8,10 +8,14 @@ import (
 	"context"
 	"encoding/json"
 	"net/http"
+	"net/http/httptest"
+	"net/http/httputil"
+	"net/url"
 	"os"
 	"os/exec"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -40,8 +44,21 @@ func TestNativeResourcesAgainstKuma(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	target, err := url.Parse(endpoint)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var sessions atomic.Int64
+	proxy := httputil.NewSingleHostReverseProxy(target)
+	counter := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if strings.HasPrefix(r.URL.Path, "/socket.io/") && r.URL.Query().Get("sid") == "" {
+			sessions.Add(1)
+		}
+		proxy.ServeHTTP(w, r)
+	}))
+	t.Cleanup(counter.Close)
 	setup := func(context.Context, client.Client, xpresource.Managed) (terraform.Setup, error) {
-		return terraform.Setup{FrameworkProvider: localconfig.FrameworkProvider(), Configuration: terraform.ProviderConfiguration{"endpoint": endpoint, "username": "crossplane-poc", "password": strings.TrimSpace(string(password))}}, nil
+		return terraform.Setup{FrameworkProvider: localconfig.FrameworkProvider(), Configuration: terraform.ProviderConfiguration{"endpoint": counter.URL, "username": "crossplane-poc", "password": strings.TrimSpace(string(password))}}, nil
 	}
 	kube := clientfake.NewClientBuilder().Build()
 	connect := func(obj xpresource.Managed, kind string) managed.ExternalClient {
@@ -177,6 +194,7 @@ func TestNativeResourcesAgainstKuma(t *testing.T) {
 	if len(public.Groups) != 1 || len(public.Groups[0].Monitors) != 1 {
 		t.Fatal("native update did not restore the real public page")
 	}
+	opened := sessions.Load()
 	for range 2 {
 		observation, err = connect(page, "uptimekuma_status_page").Observe(t.Context(), page)
 		if err != nil {
@@ -185,6 +203,10 @@ func TestNativeResourcesAgainstKuma(t *testing.T) {
 		if !observation.ResourceUpToDate {
 			t.Fatalf("page failed to converge after repair: %+v", observation)
 		}
+	}
+	// Kuma rate limits logins, so repeated reconciles must share one session.
+	if extra := sessions.Load() - opened; extra != 0 {
+		t.Fatalf("reconciling an unchanged page opened %d new Kuma sessions", extra)
 	}
 
 	// A server restart must not strand the provider on a dead cached Socket.IO connection.

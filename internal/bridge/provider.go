@@ -88,6 +88,8 @@ func connectionAlive(ctx context.Context, req provider.ConfigureRequest) bool {
 	pool := client.GetGlobalPool()
 	c, err := pool.GetOrCreate(context.Background(), &client.Config{
 		Endpoint: data.Endpoint.ValueString(), Username: data.Username.ValueString(), Password: data.Password.ValueString(),
+		// The pool only returns its client for the exact user agent it connected with.
+		UserAgent:      "terraform-provider-uptimekuma/crossplane",
 		ConnectTimeout: duration(data.Timeout), PerAttemptTimeout: duration(data.PerAttemptTimeout), OperationTimeout: duration(data.OperationTimeout), MaxRetries: retries,
 	})
 	if err != nil {
